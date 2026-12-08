@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Natural Places – Hang Sơn Đoòng</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f2f7f0; --bg2:#e6f1e3; --mint:#d7ecd3; --sage:#a9d3a4; --leaf:#7fb88a; --forest:#3f7a5c; --deep:#24473a;
+    --ink:#24372f; --muted:#6b8277; --sky:#e2f0f2; --sand:#f5f0e4; --card:#ffffffd9; --line:#d3e5cf;
+    --coral:#e9a597; --blue:#8fb9d6; --butter:#e9cd7a; --rose:#f3d6d0; --ok:#cfeacb; --bad:#f6d8d2;
+    --shadow:0 10px 30px rgba(63,122,92,.12);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;color:var(--ink);font-family:"Lexend",system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:300;
+    background:radial-gradient(1200px 700px at 85% -10%,#e3f1ea 0%,transparent 60%),radial-gradient(900px 600px at -10% 110%,#e8f2df 0%,transparent 60%),var(--bg);}
+  b,strong{font-weight:600}
+
+  /* ---- calm background: drifting leaves ---- */
+  #leaves{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+  .lf{position:absolute;top:-60px;width:28px;height:28px;opacity:.35;animation:fall linear infinite}
+  .lf svg{width:100%;height:100%;animation:sway ease-in-out infinite alternate}
+  @keyframes fall{to{transform:translateY(115vh)}}
+  @keyframes sway{from{transform:translateX(-24px) rotate(-25deg)}to{transform:translateX(24px) rotate(30deg)}}
+
+  .slide{display:none;position:relative;z-index:1;min-height:100vh;padding:46px 64px 104px;max-width:1320px;margin:0 auto}
+  .slide.active{display:block}
+  .rv{opacity:0;transform:translateY(14px)}
+  .slide.active .rv{animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(var(--d,0) * 120ms)}
+  @keyframes rise{to{opacity:1;transform:none}}
+
+  .kicker{display:inline-flex;align-items:center;gap:8px;font-size:14px;letter-spacing:.16em;text-transform:uppercase;color:var(--forest);
+    font-weight:600;background:var(--mint);padding:6px 14px;border-radius:999px;margin-bottom:14px}
+  h1{font-size:58px;line-height:1.08;margin:0 0 18px;font-weight:600;color:var(--deep);letter-spacing:-.01em}
+  h2{font-size:40px;margin:0 0 22px;font-weight:600;color:var(--deep);letter-spacing:-.01em}
+  h3{font-size:23px;margin:0 0 12px;font-weight:600;color:var(--forest)}
+  p,li{font-size:21px;line-height:1.55}
+  .muted{color:var(--muted)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .card{background:var(--card);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:22px;padding:24px 28px;box-shadow:var(--shadow)}
+  button{font:inherit;font-weight:500;cursor:pointer;border-radius:14px;border:1.5px solid var(--line);background:#fff;padding:10px 18px;font-size:17px;color:var(--ink);
+    transition:transform .25s ease,background .3s ease,border-color .3s ease,box-shadow .3s ease}
+  button:hover{transform:translateY(-2px);border-color:var(--leaf);box-shadow:0 6px 16px rgba(63,122,92,.12)}
+  button:active{transform:translateY(0)}
+  button.primary{background:var(--forest);color:#fff;border-color:var(--forest)}
+  button.primary:hover{background:#4c8c6b}
+  button.soft{background:var(--mint);border-color:var(--mint);color:var(--deep)}
+  input[type=text]{font:inherit;font-size:19px;padding:6px 10px;border:2px solid var(--line);border-radius:12px;width:150px;background:#fff;color:var(--ink);transition:all .3s}
+  input[type=text]:focus{outline:none;border-color:var(--leaf);box-shadow:0 0 0 4px var(--mint)}
+  input.ok{border-color:var(--leaf);background:var(--ok)}
+  input.bad{border-color:var(--coral);background:var(--bad)}
+  .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:16px}
+  .wordbox{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+  .wordbox span{background:var(--mint);color:var(--deep);padding:7px 15px;border-radius:999px;font-size:18px;font-weight:400}
+
+  /* ---- title ---- */
+  .hero{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center;min-height:76vh}
+  .hero .art{border-radius:28px;overflow:hidden;box-shadow:0 24px 60px rgba(36,71,58,.25)}
+  .hero svg{display:block;width:100%}
+  .agenda{list-style:none;padding:0;margin:26px 0 0}
+  .agenda li{font-size:18px;padding:9px 0;border-bottom:1px dashed var(--line);display:flex;justify-content:space-between}
+  .agenda li span:last-child{color:var(--muted)}
+  .beam{animation:breathe 7s ease-in-out infinite}
+  @keyframes breathe{0%,100%{opacity:.75}50%{opacity:1}}
+  .mist{animation:drift 22s ease-in-out infinite alternate}
+  .mist2{animation:drift 30s ease-in-out infinite alternate-reverse}
+  @keyframes drift{from{transform:translateX(-40px)}to{transform:translateX(50px)}}
+  .ripple{animation:ripple 5s ease-in-out infinite}
+  @keyframes ripple{0%,100%{transform:translateX(0)}50%{transform:translateX(14px)}}
+
+  /* ---- video ---- */
+  .video-wrap{aspect-ratio:16/9;width:100%;background:linear-gradient(135deg,#2f4a3f,#1f3129);border-radius:22px;overflow:hidden;
+    display:flex;align-items:center;justify-content:center;color:#cfe5d6;font-size:19px;text-align:center;box-shadow:var(--shadow)}
+  .video-wrap iframe{width:100%;height:100%;border:0}
+  .row input.url{width:400px}
+  .qlist li{margin:10px 0}
+
+  /* ---- match game ---- */
+  .hud{display:flex;gap:14px;align-items:center;margin-bottom:18px;flex-wrap:wrap}
+  .pill{background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 18px;font-size:18px;box-shadow:var(--shadow)}
+  .pill b{color:var(--forest);font-size:22px}
+  .bar{flex:1;min-width:200px;height:12px;background:var(--mint);border-radius:999px;overflow:hidden}
+  .bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--leaf),var(--sage));transition:width 1s linear}
+  .board{display:grid;grid-template-columns:1fr 2.4fr;gap:26px;position:relative;align-items:start}
+  #mMeans{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:6px}
+  .chip.imgcard{position:relative;display:block;margin:0;padding:8px;border-radius:18px;overflow:hidden}
+  .chip.imgcard svg{display:block;width:100%;height:auto;border-radius:12px}
+  .chip.imgcard .ic{position:absolute;top:12px;left:12px;background:#fffffff0;z-index:1}
+  .chip.imgcard.done svg{opacity:.8}
+  .chip.imgcard .cap{text-align:center;font-weight:600;color:var(--forest);font-size:17px;padding-top:6px;animation:rise .5s ease forwards}
+  .chip.imgcard.sel{transform:scale(1.03)}
+  .chip{display:flex;align-items:center;gap:12px;width:100%;text-align:left;margin:6px 0;padding:10px 16px;font-size:19px;border-radius:16px;background:#fff;border:2px solid var(--line);font-weight:400}
+  .chip .ic{width:30px;height:30px;border-radius:50%;background:var(--mint);display:grid;place-items:center;font-size:14px;font-weight:600;color:var(--forest);flex:none}
+  .chip.sel{border-color:var(--blue);background:#eef6fb;transform:scale(1.02)}
+  .chip.done{border-color:var(--sage);background:var(--ok);color:var(--deep);animation:pop .5s ease}
+  .chip.done .ic{background:var(--leaf);color:#fff}
+  .chip.wrong{animation:shake .4s;border-color:var(--coral);background:var(--bad)}
+  .chip.locked{pointer-events:none;opacity:.55}
+  @keyframes pop{40%{transform:scale(1.05)}100%{transform:scale(1)}}
+  @keyframes shake{20%{transform:translateX(-7px)}60%{transform:translateX(7px)}}
+  .float{position:fixed;pointer-events:none;font-weight:700;font-size:24px;color:var(--forest);animation:up 1.1s ease forwards;z-index:20}
+  .float.neg{color:#c0675a}
+  @keyframes up{to{transform:translateY(-60px);opacity:0}}
+  .overlay{position:absolute;inset:-10px;background:rgba(242,247,240,.88);backdrop-filter:blur(4px);border-radius:24px;display:none;
+    flex-direction:column;align-items:center;justify-content:center;text-align:center;z-index:3}
+  .overlay.show{display:flex;animation:rise .6s ease forwards}
+  .overlay .big{font-size:46px;font-weight:600;color:var(--deep)}
+  .stars{font-size:54px;letter-spacing:8px;margin:8px 0}
+  .stars span{display:inline-block;opacity:.2;transform:scale(.6);transition:all .5s}
+  .stars span.on{opacity:1;transform:scale(1)}
+
+  /* ---- flashcards ---- */
+  .fcgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;perspective:1400px}
+  .fc{height:210px;cursor:pointer;position:relative;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.3,.7,.2,1)}
+  .fc.flip{transform:rotateY(180deg)}
+  .fc:hover .face{border-color:var(--leaf)}
+  .fc .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:20px;border:1.5px solid var(--line);
+    background:#fff;padding:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:var(--shadow)}
+  .fc .face svg{width:100%;height:178px;border-radius:12px}
+  .fc .en{font-size:21px;font-weight:600;color:var(--deep);margin-top:8px;transition:opacity .4s}
+  .fcgrid.noword .fc .en{opacity:0}
+  .fc .back{transform:rotateY(180deg);background:linear-gradient(160deg,#e9f4e6,#d7ecd3);text-align:center;padding:18px}
+  .fc .back .w{font-size:17px;color:var(--forest);font-weight:500}
+  .fc .back .ipa{font-size:15px;color:var(--muted);margin:2px 0 10px}
+  .fc .back .vn{display:block;font-size:25px;line-height:1.3;color:#8a4f34;background:none;padding:0;animation:none}
+  .fcteams{display:flex;gap:10px;flex:1;flex-wrap:wrap}
+  .fcteam{border-radius:16px;padding:8px 18px;font-weight:600;color:var(--deep);border:3px solid transparent;transition:all .4s;display:flex;align-items:center;gap:12px;font-size:17px}
+  .fcteam b{font-size:26px}
+  .fcteam.turn{border-color:var(--deep);transform:translateY(-3px);box-shadow:var(--shadow)}
+  .fcteam.bump b{animation:pop .6s ease}
+  .judge{min-height:54px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:-4px 0 14px;font-size:18px}
+  .judge button{padding:9px 16px}
+  .fc.used .front::after{content:"";position:absolute;inset:0;border-radius:20px;background:rgba(255,255,255,.35)}
+  .fc .owner{position:absolute;top:10px;right:12px;width:22px;height:22px;border-radius:50%;border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.2);z-index:2}
+  .fc .back .owner{right:auto;left:12px}
+  .fc .num{position:absolute;top:10px;left:12px;width:26px;height:26px;border-radius:50%;background:var(--mint);color:var(--forest);font-size:13px;font-weight:600;display:grid;place-items:center;z-index:1}
+
+  /* ---- vocab scene ---- */
+  .vocab{display:grid;grid-template-columns:1.75fr 1fr;gap:26px;align-items:start}
+  .scene{border-radius:24px;overflow:hidden;box-shadow:0 18px 44px rgba(36,71,58,.2);background:#fff}
+  .scene svg{display:block;width:100%}
+  .hs{cursor:pointer}
+  .hs .ring{transform-box:fill-box;transform-origin:center;animation:pulse 3.2s ease-out infinite}
+  .hs:hover circle.dot{fill:var(--butter)}
+  .hs.seen circle.dot{fill:var(--sage)}
+  .hs.active circle.dot{fill:var(--butter)}
+  @keyframes pulse{0%{transform:scale(1);opacity:.7}80%,100%{transform:scale(2.1);opacity:0}}
+  .tag{opacity:0;transition:opacity .6s ease}
+  .tag.show{opacity:1}
+  .panel{min-height:330px}
+  .panel .num{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--butter);font-weight:600;color:var(--deep);margin-bottom:8px}
+  .panel .word{font-size:44px;font-weight:600;color:var(--deep);line-height:1.1}
+  .panel .ipa{font-size:20px;color:var(--muted);margin:6px 0 2px}
+  .panel .pos{display:inline-block;font-size:14px;background:var(--mint);color:var(--forest);border-radius:999px;padding:3px 10px;font-weight:500}
+  .panel .ex{font-size:19px;margin:16px 0;font-style:italic;color:#3e5a4d}
+  .vn{font-size:24px;font-weight:500;color:#9a5a3c;background:var(--sand);border-radius:14px;padding:10px 16px;display:none;animation:rise .5s ease forwards}
+  .vn.show{display:block}
+  .adj{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .adj button{font-size:16px;padding:7px 14px;border-radius:999px;background:var(--sand);border-color:var(--sand)}
+  .panel.change{animation:rise .5s ease}
+
+  /* ---- exercises ---- */
+  .opt{display:block;width:100%;text-align:left;margin:9px 0;font-size:20px;padding:13px 18px;font-weight:400}
+  .opt.right{background:var(--ok);border-color:var(--leaf)}
+  .opt.no{background:var(--bad);border-color:var(--coral);animation:shake .4s}
+  .tfc{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:10px 16px;margin:8px 0;display:grid;grid-template-columns:34px 1fr auto;gap:14px;align-items:center;transition:all .4s}
+  .tfc .n{width:34px;height:34px;border-radius:50%;background:var(--mint);display:grid;place-items:center;font-weight:600;color:var(--forest)}
+  .tfc p{margin:0;font-size:19px}
+  .tfc .btns{display:flex;gap:8px}
+  .tfc .btns button{padding:8px 16px;min-width:74px}
+  .tfc .fb{grid-column:2 / 4;font-size:16px;color:var(--muted);display:none}
+  .tfc.correct{background:var(--ok);border-color:var(--sage)}
+  .tfc.incorrect{background:var(--bad);border-color:var(--coral)}
+  .tfc.correct .fb,.tfc.incorrect .fb{display:block;animation:rise .5s ease forwards}
+  .tfc.correct .n{background:var(--leaf);color:#fff}
+  .tfscore{font-size:18px;color:var(--forest);font-weight:500}
+  .gap-text{font-size:23px;line-height:2.35;font-weight:400}
+  .gap-text input{width:150px;text-align:center}
+
+  /* ---- mountain game ---- */
+  .game{display:grid;grid-template-columns:1.05fr 1fr;gap:28px;align-items:start}
+  .game svg{width:100%;border-radius:24px;box-shadow:var(--shadow)}
+  .teams{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+  .team{border-radius:16px;padding:10px 14px;color:var(--deep);font-weight:600;font-size:17px;border:3px solid transparent;transition:all .4s}
+  .team.turn{border-color:var(--deep);transform:translateY(-3px);box-shadow:var(--shadow)}
+  .team small{display:block;font-weight:400;opacity:.85}
+  .team input{width:100%;background:transparent;border:0;color:var(--deep);font:inherit;font-weight:600;font-size:17px;padding:0}
+  .decks{display:flex;gap:10px;margin-bottom:14px}
+  .decks button{flex:1;font-weight:600;padding:14px;border:0}
+  .deck-easy{background:#dcefd8}.deck-med{background:#f6ecc9}.deck-hard{background:#f5d9d2}
+  .qcard{min-height:200px;background:#fff;border:1.5px solid var(--line);border-radius:22px;padding:22px 24px;box-shadow:var(--shadow)}
+  .qcard.flip{animation:flip .6s ease}
+  @keyframes flip{0%{transform:rotateX(70deg);opacity:0}100%{transform:none;opacity:1}}
+  .qcard .lvl{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .qcard .q{font-size:25px;line-height:1.4;margin:10px 0;font-weight:400}
+  .qcard .a{font-size:21px;color:var(--forest);font-weight:600;display:none}
+  .timer{font-size:28px;font-weight:600;color:var(--forest);float:right}
+  .timer.out{color:#c0675a}
+  .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .winner{font-size:26px;font-weight:600;color:var(--forest);margin-top:10px}
+  .special{font-size:30px;font-weight:600}
+  .token{transition:transform 1.2s cubic-bezier(.3,.8,.3,1)}
+
+  /* ---- info gap ---- */
+  .pic{text-align:center}
+  .pic svg{height:calc(100vh - 230px);width:auto;max-width:100%;border-radius:24px;box-shadow:0 18px 44px rgba(36,71,58,.22);transition:filter .8s ease}
+  .pic .label{opacity:0;transition:opacity .5s}
+  .pic.labels .label{opacity:1}
+  .pic.hidden svg{filter:blur(30px) brightness(.85)}
+  .checklist{columns:2;font-size:19px}
+  .checklist label{display:block;padding:5px 0}
+  .checklist input{accent-color:var(--forest);width:18px;height:18px}
+
+  /* ---- role ---- */
+  .role{border-radius:24px;padding:24px;color:var(--deep);box-shadow:var(--shadow);transition:transform .4s}
+  .role:hover{transform:translateY(-4px)}
+  .role h3{font-size:25px;color:var(--deep)}
+  .role p,.role li{font-size:18px}
+  .r1{background:#d7ecd3}.r2{background:#dcebf4}.r3{background:#f6e6d8}
+  .role .em{font-style:italic;color:#4d6a5c}
+  .cue{background:#fff;border:2px solid var(--sage);border-radius:24px;padding:28px 34px;max-width:780px;box-shadow:var(--shadow)}
+  .cue h3{font-size:27px;color:var(--deep)}
+
+  /* ---- nav ---- */
+  nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;align-items:center;gap:14px;padding:12px;
+    background:rgba(242,247,240,.85);backdrop-filter:blur(8px);border-top:1px solid var(--line);z-index:10}
+  nav .count{font-size:15px;color:var(--muted);min-width:70px;text-align:center}
+  .dots{display:flex;gap:7px}
+  .dots span{width:9px;height:9px;border-radius:50%;background:var(--line);cursor:pointer;transition:all .4s}
+  .dots span.on{background:var(--forest);width:26px;border-radius:6px}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+  @media (max-width:900px){.slide{padding:28px 20px 100px}.grid2,.hero,.game,.board,.grid3,.vocab{grid-template-columns:1fr}h1{font-size:40px}}
+</style>
+</head>
+<body>
+<div id="leaves"></div>
+
+<!-- 1 TITLE -->
+<section class="slide" data-title="Title">
+  <div class="hero">
+    <div>
+      <div class="kicker rv">Speaking · Natural Places</div>
+      <h1 class="rv" style="--d:1">The World's Largest Cave: Hang Sơn Đoòng</h1>
+      <p class="muted rv" style="--d:2">Video: <em>Planet Earth III</em> · Episode 6 “Extremes” · BBC, 2023</p>
+      <ul class="agenda rv" style="--d:3">
+        <li><span>Lead-in</span><span>5'</span></li>
+        <li><span>New words</span><span>8'</span></li>
+        <li><span>Climb the Mountain</span><span>12'</span></li>
+        <li><span>Watch</span><span>8'</span></li>
+        <li><span>Describe &amp; Draw</span><span>12'</span></li>
+        <li><span>Role play</span><span>12'</span></li>
+        <li><span>Homework</span><span>3'</span></li>
+      </ul>
+    </div>
+    <div class="art rv" style="--d:2">
+      <svg viewBox="0 0 600 440" aria-hidden="true">
+        <defs>
+          <linearGradient id="tbeam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffbe0" stop-opacity=".95"/><stop offset="1" stop-color="#fffbe0" stop-opacity="0"/></linearGradient>
+          <radialGradient id="tglow" cx=".5" cy=".15" r=".95"><stop offset="0" stop-color="#4f6b5d"/><stop offset="1" stop-color="#1f3129"/></radialGradient>
+        </defs>
+        <rect width="600" height="440" fill="url(#tglow)"/>
+        <ellipse cx="300" cy="6" rx="95" ry="36" fill="#e2f3f7"/>
+        <polygon class="beam" points="225,10 375,10 480,440 120,440" fill="url(#tbeam)"/>
+        <g class="mist" fill="#fff" opacity=".16"><ellipse cx="180" cy="170" rx="120" ry="18"/><ellipse cx="430" cy="210" rx="140" ry="16"/></g>
+        <g class="mist2" fill="#fff" opacity=".12"><ellipse cx="320" cy="250" rx="160" ry="14"/></g>
+        <g fill="#8cc79a"><circle cx="262" cy="335" r="36"/><circle cx="310" cy="318" r="44"/><circle cx="356" cy="340" r="32"/></g>
+        <g fill="#6aa97c"><circle cx="290" cy="350" r="22"/><circle cx="335" cy="352" r="20"/></g>
+        <rect x="0" y="370" width="600" height="70" fill="#2a3a32"/>
+        <path class="ripple" d="M0 410 Q150 398 300 410 T600 410 L600 440 L0 440Z" fill="#7fb2c9" opacity=".7"/>
+        <polygon points="70,372 92,250 114,372" fill="#9b8f7c"/><polygon points="476,372 500,220 524,372" fill="#9b8f7c"/>
+        <polygon points="40,0 52,70 64,0" fill="#9b8f7c"/><polygon points="540,0 554,90 568,0" fill="#9b8f7c"/>
+        <circle cx="300" cy="384" r="5" fill="#ffe9a0"/><rect x="296" y="388" width="8" height="18" rx="3" fill="#e9a597"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- 2 LEAD-IN -->
+<section class="slide" data-title="Lead-in">
+  <div class="kicker rv">Lead-in</div>
+  <h2 class="rv" style="--d:1">Where is this place?</h2>
+  <div class="grid2">
+    <div class="rv" style="--d:2">
+      <div class="video-wrap" id="videoBox">Paste the YouTube link below and press <b>&nbsp;Load</b></div>
+      <div class="row">
+        <input type="text" class="url" id="videoUrl" placeholder="https://www.youtube.com/watch?v=...">
+        <button class="primary" onclick="loadVideo('videoUrl','videoBox')">Load</button>
+        <a href="https://www.youtube.com/results?search_query=Planet+Earth+III+Son+Doong+BBC+Earth" target="_blank" rel="noopener"><button class="soft">Open YouTube</button></a>
+      </div>
+    </div>
+    <div class="card rv" style="--d:3">
+      <h3>Watch without sound</h3>
+      <ol class="qlist">
+        <li>What can you see?</li>
+        <li>Which country is it in?</li>
+        <li>How would you feel if you were there?</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- 4 VOCAB SCENE -->
+<section class="slide" data-title="New Words">
+  <div class="kicker rv">New words</div>
+  <h2 class="rv" style="--d:1">Inside Sơn Đoòng</h2>
+  <div class="vocab">
+    <div class="scene rv" style="--d:2">
+      <svg viewBox="0 0 1000 570" id="sceneSvg" font-family="Lexend,Arial">
+        <defs>
+          <linearGradient id="sb" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="#fffbe0" stop-opacity=".9"/><stop offset="1" stop-color="#fffbe0" stop-opacity="0"/></linearGradient>
+          <linearGradient id="cv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3c5249"/><stop offset="1" stop-color="#26362f"/></linearGradient>
+        </defs>
+        <rect width="1000" height="570" fill="#cdbfa6"/>
+        <rect width="1000" height="112" fill="#e2f0f2"/>
+        <polygon points="0,112 110,40 220,112" fill="#a9d3a4"/><polygon points="360,112 500,20 640,112" fill="#9ccb98"/><polygon points="680,112 820,45 960,112" fill="#a9d3a4"/>
+        <rect y="96" width="1000" height="26" fill="#7fb88a"/>
+        <g fill="#5e9e6e"><circle cx="420" cy="96" r="18"/><circle cx="452" cy="90" r="21"/><circle cx="486" cy="98" r="16"/><circle cx="640" cy="94" r="19"/><circle cx="676" cy="90" r="22"/><circle cx="712" cy="97" r="17"/><circle cx="860" cy="95" r="19"/><circle cx="60" cy="97" r="16"/><circle cx="890" cy="91" r="16"/></g>
+        <g opacity=".25" stroke="#8d7e66" stroke-width="2"><path d="M20 200 h60 M30 260 h50 M940 230 h45 M950 300 h40 M20 340 h55"/></g>
+        <path d="M95 175 Q300 140 520 162 Q760 140 915 180 L915 545 L95 545 Z" fill="url(#cv)"/>
+        <polygon points="180,96 330,96 310,168 200,166" fill="#e2f0f2"/>
+        <polygon class="beam" points="200,166 310,168 470,470 210,470" fill="url(#sb)"/>
+        <g class="mist" fill="#fff" opacity=".17"><ellipse cx="460" cy="230" rx="130" ry="16"/><ellipse cx="640" cy="260" rx="110" ry="12"/></g>
+        <g fill="#9b8f7c"><polygon points="700,165 712,240 724,165"/><polygon points="740,160 754,265 768,160"/><polygon points="790,165 800,225 810,165"/></g>
+        <g><rect x="242" y="400" width="9" height="70" fill="#6b4a2e"/><rect x="292" y="388" width="10" height="82" fill="#6b4a2e"/><rect x="340" y="410" width="8" height="60" fill="#6b4a2e"/>
+          <circle cx="246" cy="392" r="32" fill="#8cc79a"/><circle cx="297" cy="372" r="40" fill="#7fb88a"/><circle cx="344" cy="398" r="28" fill="#8cc79a"/></g>
+        <rect x="95" y="470" width="820" height="12" fill="#1e2b25"/>
+        <path class="ripple" d="M95 500 Q200 486 310 502 T530 500 T750 502 T915 498 L915 545 L95 545 Z" fill="#8fb9d6"/>
+        <path d="M150 515 q20 -6 40 0 M420 518 q20 -6 40 0 M700 516 q20 -6 40 0" stroke="#e2f0f2" stroke-width="3" fill="none"/>
+        <polygon points="640,470 662,400 684,470" fill="#b3a68f"/><polygon points="700,470 726,365 752,470" fill="#b3a68f"/><polygon points="770,470 790,420 810,470" fill="#b3a68f"/>
+        <ellipse cx="860" cy="458" rx="48" ry="13" fill="#a9cfe3"/>
+        <g fill="#fafafa"><ellipse cx="846" cy="458" rx="9" ry="4"/><polygon points="837,458 831,454 831,462"/><ellipse cx="874" cy="456" rx="9" ry="4"/><polygon points="883,456 889,452 889,460"/></g>
+        <g stroke="#e9cd7a" stroke-width="5" stroke-linecap="round"><line x1="500" y1="420" x2="500" y2="448"/><line x1="500" y1="448" x2="490" y2="468"/><line x1="500" y1="448" x2="510" y2="468"/><line x1="500" y1="428" x2="486" y2="440"/><line x1="500" y1="428" x2="516" y2="438"/></g>
+        <circle cx="500" cy="408" r="11" fill="#e9cd7a"/><path d="M488 404 a12 12 0 0 1 24 0 z" fill="#e9a597"/>
+        <polygon points="511,402 575,382 575,424" fill="#fffbe0" opacity=".45"/>
+        <g id="hotspots"></g>
+      </svg>
+    </div>
+    <div class="card panel rv" style="--d:3" id="vPanel">
+      <h3>Tap a number</h3>
+      <p class="muted">Click the numbers in the picture to learn the words.</p>
+      <div class="row"><button class="soft" onclick="allTags(true)">Show all labels</button><button onclick="allTags(false)">Hide labels</button></div>
+      <h3 style="margin-top:22px">Describing words</h3>
+      <div class="adj" id="adjList"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 MOUNTAIN GAME -->
+<section class="slide" data-title="Climb the Mountain">
+  <div class="kicker rv">Team game</div>
+  <h2 class="rv" style="--d:1">Climb the Mountain</h2>
+  <div class="game">
+    <div class="rv" style="--d:2">
+      <svg id="mountain" viewBox="0 0 600 440"></svg>
+      <p class="muted" style="font-size:15px;margin:10px 0 0">Easy 1 step · Medium 2 · Hard 3 · Wrong → another team can steal 1 · Rockfall −1 · Rope +1 · English only</p>
+    </div>
+    <div class="rv" style="--d:3">
+      <div class="teams" id="teams"></div>
+      <div class="decks">
+        <button class="deck-easy" onclick="draw('easy')">Easy<br><small id="nEasy"></small></button>
+        <button class="deck-med" onclick="draw('medium')">Medium<br><small id="nMedium"></small></button>
+        <button class="deck-hard" onclick="draw('hard')">Hard<br><small id="nHard"></small></button>
+      </div>
+      <div class="qcard" id="qcard"></div>
+      <div class="actions" id="qactions"></div>
+      <div class="winner" id="winner"></div>
+      <div class="row">
+        <button onclick="adjust(-1)">−1</button><button onclick="adjust(1)">+1</button>
+        <button onclick="nextTurn()">Skip turn</button><button onclick="resetGame()">New game</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 PREDICT -->
+<section class="slide" data-title="Predict">
+  <div class="kicker rv">Before watching</div>
+  <h2 class="rv" style="--d:1">What will the film show?</h2>
+  <div class="grid2">
+    <div class="card rv" style="--d:2">
+      <h3>In pairs</h3>
+      <p>Write <b>three things</b> you think the film will show about Sơn Đoòng.</p>
+      <ol><li>______________________</li><li>______________________</li><li>______________________</li></ol>
+    </div>
+    <div class="card rv" style="--d:3">
+      <h3>Use the new words</h3>
+      <div class="wordbox"><span>doline</span><span>sunlight</span><span>limestone</span><span>stalagmite</span><span>underground river</span><span>blind fish</span><span>nutrients</span><span>jungle</span></div>
+      <p class="muted">“I think we will see … because …”</p>
+    </div>
+  </div>
+</section>
+
+<!-- VIDEO -->
+<section class="slide" data-title="Video">
+  <div class="kicker rv">Watch</div>
+  <h2 class="rv" style="--d:1">Planet Earth III · Hang Sơn Đoòng</h2>
+  <div class="rv" style="--d:2;max-width:1060px;margin:0 auto">
+    <div class="video-wrap" id="videoBox2">Paste the YouTube link below and press <b>&nbsp;Load</b></div>
+    <div class="row" style="justify-content:center">
+      <input type="text" class="url" id="videoUrl2" placeholder="https://www.youtube.com/watch?v=...">
+      <button class="primary" onclick="loadVideo('videoUrl2','videoBox2')">Load</button>
+      <a href="https://www.youtube.com/results?search_query=Planet+Earth+III+Son+Doong+BBC+Earth" target="_blank" rel="noopener"><button class="soft">Open YouTube</button></a>
+    </div>
+  </div>
+</section>
+
+<!-- 6 WATCH: EX3 + EX4 -->
+<section class="slide" data-title="Watch">
+  <div class="kicker rv">While watching</div>
+  <h2 class="rv" style="--d:1">Watch and answer</h2>
+  <div class="grid2">
+    <div class="rv" style="--d:2">
+      <div class="card">
+        <h3>Exercise 3 · Choose the best title</h3>
+        <div id="titleOpts">
+          <button class="opt" data-ok="0">a. How tourists travel to Sơn Đoòng</button>
+          <button class="opt" data-ok="1">b. Life in the darkness of the world's largest cave</button>
+          <button class="opt" data-ok="0">c. The history of caves in Vietnam</button>
+        </div>
+      </div>
+    </div>
+    <div class="rv" style="--d:3">
+      <h3 style="display:flex;justify-content:space-between">Exercise 4 · True or False? <span class="tfscore" id="tfScore"></span></h3>
+      <div id="tfList"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 EX5 -->
+<section class="slide" data-title="Summary">
+  <div class="kicker rv">While watching</div>
+  <h2 class="rv" style="--d:1">Exercise 5 · Complete the summary</h2>
+  <div class="wordbox rv" style="--d:2"><span>vast</span><span>limestone</span><span>roof</span><span>survive</span><span>pools</span><span>blind</span><span>nutrients</span><span>jungle</span></div>
+  <div class="gap-text card rv" style="--d:3">
+    Sơn Đoòng is a (1) <input type="text" data-a="vast|immense"> cave in the (2) <input type="text" data-a="limestone"> mountains of central Vietnam.
+    In some places, the cave (3) <input type="text" data-a="roof"> has fallen in, so sunlight can enter and a small forest can (4) <input type="text" data-a="survive|grow">.
+    Deep inside, there is no light at all. Small white fish live in tiny (5) <input type="text" data-a="pools"> of water.
+    They are (6) <input type="text" data-a="blind">, and they depend on (7) <input type="text" data-a="nutrients"> that rain washes down from the (8) <input type="text" data-a="jungle"> above.
+  </div>
+  <div class="row rv" style="--d:4"><button class="primary" onclick="checkGaps()">Check</button><button onclick="showGaps()">Show answers</button><span id="gapScore" class="tfscore"></span></div>
+</section>
+
+<!-- 9 DESCRIBE & DRAW -->
+<section class="slide" data-title="Describe & Draw">
+  <div class="kicker rv">Information gap</div>
+  <h2 class="rv" style="--d:1">Describe &amp; Draw</h2>
+  <div class="grid2">
+    <div class="card rv" style="--d:2">
+      <h3>How to play</h3>
+      <ol>
+        <li><b>Student B</b> sits with their back to the board.</li>
+        <li><b>Student A</b> describes the picture. B draws.</li>
+        <li>B can ask questions in English.</li>
+        <li>Compare: 1 point for each thing, +1 for the right place.</li>
+        <li>Swap roles with Picture 2.</li>
+      </ol>
+      <p><b>Student A:</b> use at least <b>6 words</b> · no pointing · no Vietnamese.</p>
+    </div>
+    <div class="rv" style="--d:3">
+      <div class="card">
+        <h3>Must-use words</h3>
+        <div class="checklist">
+          <label><input type="checkbox"> doline</label><label><input type="checkbox"> sunlight</label>
+          <label><input type="checkbox"> jungle</label><label><input type="checkbox"> limestone</label>
+          <label><input type="checkbox"> stalagmite</label><label><input type="checkbox"> underground river</label>
+          <label><input type="checkbox"> pool</label><label><input type="checkbox"> blind fish</label>
+          <label><input type="checkbox"> vast</label><label><input type="checkbox"> explorer</label>
+        </div>
+      </div>
+      <div class="card" style="margin-top:16px">
+        <h3>Useful language</h3>
+        <div class="wordbox"><span>at the top</span><span>at the bottom</span><span>in the middle</span><span>on the left / right</span><span>in the corner</span><span>above / below</span><span>next to</span><span>between</span><span>across</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 PIC 1 -->
+<section class="slide" data-title="Picture 1">
+  <div class="row" style="margin:0 0 14px"><span class="kicker" style="margin:0">Picture 1</span>
+    <button onclick="toggleHide('pic1')">Hide / Show</button><button class="soft" onclick="toggleLabels('pic1')">Labels</button></div>
+  <div class="pic rv" id="pic1">
+    <svg viewBox="0 0 800 500" font-family="Lexend,Arial" font-size="18" font-weight="600">
+      <defs><linearGradient id="b1" x1="0" y1="0" x2=".4" y2="1"><stop offset="0" stop-color="#fffbe0" stop-opacity=".9"/><stop offset="1" stop-color="#fffbe0" stop-opacity="0"/></linearGradient></defs>
+      <rect width="800" height="500" fill="#cdbfa6"/>
+      <rect width="800" height="95" fill="#e2f0f2"/>
+      <polygon points="0,95 90,30 180,95" fill="#a9d3a4"/><polygon points="300,95 420,15 540,95" fill="#9ccb98"/><polygon points="560,95 680,35 800,95" fill="#a9d3a4"/>
+      <rect y="78" width="800" height="22" fill="#7fb88a"/>
+      <g fill="#5e9e6e"><circle cx="320" cy="78" r="16"/><circle cx="350" cy="74" r="18"/><circle cx="380" cy="80" r="14"/><circle cx="470" cy="76" r="17"/><circle cx="500" cy="80" r="14"/><circle cx="620" cy="78" r="16"/><circle cx="650" cy="74" r="18"/><circle cx="700" cy="80" r="15"/><circle cx="40" cy="80" r="14"/></g>
+      <path d="M30 150 Q200 110 400 135 Q620 115 770 155 L770 470 L30 470 Z" fill="#33483f"/>
+      <polygon points="120,78 250,78 235,140 135,140" fill="#e2f0f2"/>
+      <polygon class="beam" points="135,140 235,140 360,425 150,425" fill="url(#b1)"/>
+      <g><rect x="182" y="370" width="8" height="55" fill="#6b4a2e"/><rect x="232" y="360" width="8" height="65" fill="#6b4a2e"/><rect x="278" y="378" width="7" height="47" fill="#6b4a2e"/>
+        <circle cx="186" cy="360" r="28" fill="#8cc79a"/><circle cx="236" cy="345" r="34" fill="#7fb88a"/><circle cx="282" cy="368" r="24" fill="#8cc79a"/></g>
+      <rect x="30" y="425" width="740" height="10" fill="#1e2b25"/>
+      <path class="ripple" d="M30 445 Q130 432 230 448 T430 446 T630 448 T770 444 L770 470 L30 470 Z" fill="#8fb9d6"/>
+      <polygon points="505,425 525,365 545,425" fill="#b3a68f"/><polygon points="565,425 588,335 611,425" fill="#b3a68f"/><polygon points="628,425 655,300 682,425" fill="#b3a68f"/>
+      <ellipse cx="725" cy="412" rx="42" ry="13" fill="#a9cfe3"/>
+      <g fill="#fafafa"><ellipse cx="712" cy="412" rx="9" ry="4"/><polygon points="703,412 697,408 697,416"/><ellipse cx="738" cy="410" rx="9" ry="4"/><polygon points="747,410 753,406 753,414"/></g>
+      <g stroke="#e9cd7a" stroke-width="5" stroke-linecap="round"><line x1="420" y1="372" x2="420" y2="402"/><line x1="420" y1="402" x2="410" y2="424"/><line x1="420" y1="402" x2="430" y2="424"/><line x1="420" y1="382" x2="405" y2="395"/><line x1="420" y1="382" x2="436" y2="393"/></g>
+      <circle cx="420" cy="360" r="11" fill="#e9cd7a"/><path d="M408 356 a12 12 0 0 1 24 0 z" fill="#e9a597"/>
+      <polygon points="431,354 500,330 500,380" fill="#fffbe0" opacity=".45"/>
+      <g class="label" fill="#24473a" paint-order="stroke" stroke="#fff" stroke-width="5">
+        <text x="330" y="30">jungle / mountains</text><text x="70" y="172">doline + sunlight</text><text x="175" y="300">trees</text>
+        <text x="40" y="492">underground river</text><text x="545" y="290">stalagmites</text><text x="640" y="395">pool + blind fish</text><text x="385" y="342">explorer</text>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<!-- 11 PIC 2 -->
+<section class="slide" data-title="Picture 2">
+  <div class="row" style="margin:0 0 14px"><span class="kicker" style="margin:0">Picture 2 · Swap roles</span>
+    <button onclick="toggleHide('pic2')">Hide / Show</button><button class="soft" onclick="toggleLabels('pic2')">Labels</button></div>
+  <div class="pic rv" id="pic2">
+    <svg viewBox="0 0 800 500" font-family="Lexend,Arial" font-size="18" font-weight="600">
+      <defs>
+        <linearGradient id="b2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffbe0" stop-opacity=".95"/><stop offset="1" stop-color="#fffbe0" stop-opacity="0"/></linearGradient>
+        <radialGradient id="c2" cx=".5" cy=".3" r=".8"><stop offset="0" stop-color="#4a6357"/><stop offset="1" stop-color="#22322b"/></radialGradient>
+      </defs>
+      <rect width="800" height="500" fill="url(#c2)"/>
+      <path d="M0 0 L0 500 L60 500 Q40 300 90 120 Q140 40 260 20 L260 0 Z" fill="#a89a82"/>
+      <path d="M800 0 L800 500 L740 500 Q770 300 710 120 Q660 40 540 20 L540 0 Z" fill="#a89a82"/>
+      <ellipse cx="400" cy="20" rx="90" ry="34" fill="#e2f0f2"/>
+      <polygon class="beam" points="320,25 480,25 560,400 240,400" fill="url(#b2)"/>
+      <path d="M0 400 Q400 380 800 400 L800 500 L0 500 Z" fill="#2a3a32"/>
+      <g><rect x="365" y="330" width="9" height="70" fill="#6b4a2e"/><rect x="420" y="320" width="10" height="80" fill="#6b4a2e"/>
+        <circle cx="370" cy="318" r="34" fill="#8cc79a"/><circle cx="425" cy="300" r="40" fill="#7fb88a"/><circle cx="455" cy="330" r="24" fill="#8cc79a"/></g>
+      <polygon points="255,400 285,270 315,400" fill="#b3a68f"/><polygon points="500,400 530,290 560,400" fill="#b3a68f"/>
+      <path d="M800 470 Q650 430 520 455 Q380 480 250 445 Q120 415 0 440 L0 470 Q120 445 250 475 Q390 505 520 482 Q650 460 800 500 Z" fill="#8fb9d6"/>
+      <ellipse cx="115" cy="398" rx="58" ry="16" fill="#a9cfe3"/>
+      <g fill="#fafafa"><ellipse cx="90" cy="398" rx="9" ry="4"/><polygon points="81,398 75,394 75,402"/><ellipse cx="118" cy="394" rx="9" ry="4"/><polygon points="127,394 133,390 133,398"/><ellipse cx="140" cy="402" rx="9" ry="4"/><polygon points="131,402 125,398 125,406"/></g>
+      <g stroke="#e9cd7a" stroke-width="5" stroke-linecap="round">
+        <line x1="620" y1="380" x2="620" y2="408"/><line x1="620" y1="408" x2="611" y2="428"/><line x1="620" y1="408" x2="629" y2="428"/><line x1="620" y1="388" x2="606" y2="400"/><line x1="620" y1="388" x2="634" y2="398"/>
+        <line x1="670" y1="384" x2="670" y2="412"/><line x1="670" y1="412" x2="661" y2="432"/><line x1="670" y1="412" x2="679" y2="432"/><line x1="670" y1="392" x2="656" y2="404"/><line x1="670" y1="392" x2="684" y2="402"/>
+      </g>
+      <circle cx="620" cy="368" r="10" fill="#e9cd7a"/><path d="M609 364 a11 11 0 0 1 22 0 z" fill="#e9a597"/>
+      <circle cx="670" cy="372" r="10" fill="#e9cd7a"/><path d="M659 368 a11 11 0 0 1 22 0 z" fill="#8fb9d6"/>
+      <g class="label" fill="#24473a" paint-order="stroke" stroke="#fff" stroke-width="5">
+        <text x="330" y="80">doline + sunlight</text><text x="380" y="250">trees</text><text x="225" y="262">stalagmite</text><text x="505" y="282">stalagmite</text>
+        <text x="40" y="370">pool + 3 blind fish</text><text x="585" y="350">2 explorers</text><text x="300" y="492">underground river</text>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<!-- 12 ROLE PLAY -->
+<section class="slide" data-title="Role play">
+  <div class="kicker rv">Role play</div>
+  <h2 class="rv" style="--d:1">Expedition to Sơn Đoòng – Day 2</h2>
+  <p class="muted rv" style="--d:2;margin-top:-8px">You are camping near the first doline. Groups of 3 · each person uses at least <b>4 new words</b>.</p>
+  <div class="grid3">
+    <div class="role r1 rv" style="--d:3">
+      <h3>A · Tour guide</h3>
+      <p>You have led many groups into Sơn Đoòng.</p>
+      <ul><li>Describe what the group can see</li><li>Answer questions</li><li>Calm the nervous tourist</li><li>Explain the rule: only about 1,000 visitors a year</li></ul>
+      <p class="em">Welcome to… · If you look up, you can see… · Please don't touch…</p>
+    </div>
+    <div class="role r2 rv" style="--d:4">
+      <h3>B · Excited photographer</h3>
+      <p>You love taking photos and want to capture everything.</p>
+      <ul><li>Ask about the doline, the light, the plants and the blind fish</li><li>Ask to go closer to the pool</li></ul>
+      <p class="em">Could you tell me…? · What's that…? · This is absolutely breathtaking!</p>
+    </div>
+    <div class="role r3 rv" style="--d:5">
+      <h3>C · Nervous tourist</h3>
+      <p>You are afraid of the dark and of remote places.</p>
+      <ul><li>Ask about safety, the underground river and rockfalls</li><li>At the end, say why you enjoyed the trip</li></ul>
+      <p class="em">I'm a bit worried about… · Is it safe to…? · I'm glad I came because…</p>
+    </div>
+  </div>
+</section>
+
+<!-- 13 HOMEWORK -->
+<section class="slide" data-title="Homework">
+  <div class="kicker rv">Homework</div>
+  <h2 class="rv" style="--d:1">Record yourself · 1–2 minutes</h2>
+  <div class="cue rv" style="--d:2">
+    <h3>Describe a natural place in Vietnam that you have visited or would like to visit.</h3>
+    <p>You should say:</p>
+    <ul><li>where it is</li><li>what it looks like</li><li>what you can do there</li></ul>
+    <p>and explain why it is special.</p>
+  </div>
+  <p class="rv" style="--d:3">Use at least <b>5 words</b> from today's lesson.<br><span class="muted">Extra: Should famous natural places limit the number of visitors? Why?</span></p>
+  <div class="wordbox rv" style="--d:4"><span>vast</span><span>breathtaking</span><span>remote</span><span>limestone</span><span>jungle</span><span>survive</span><span>explore</span><span>discover</span><span>extreme</span></div>
+</section>
+
+<nav>
+  <button onclick="go(-1)">←</button>
+  <div class="dots" id="dots"></div>
+  <span class="count" id="count"></span>
+  <button class="primary" onclick="go(1)">→</button>
+  <button onclick="fullscreen()" title="Fullscreen (F)">⛶</button>
+</nav>
+
+<script>
+/* ===== leaves ===== */
+(function(){
+  const box=document.getElementById('leaves');
+  const cols=['#a9d3a4','#7fb88a','#c7e3bd','#e9cd7a'];
+  for(let i=0;i<14;i++){
+    const d=document.createElement('div');d.className='lf';
+    const size=18+Math.random()*20;
+    d.style.cssText=`left:${Math.random()*100}vw;width:${size}px;height:${size}px;animation-duration:${22+Math.random()*20}s;animation-delay:${-Math.random()*40}s`;
+    d.innerHTML=`<svg viewBox="0 0 24 24" style="animation-duration:${4+Math.random()*4}s"><path d="M12 2C6 6 4 12 6 18c4 2 10 0 12-6 1-4-2-8-6-10z" fill="${cols[i%4]}"/><path d="M7 17 C10 12 13 8 15 5" stroke="#ffffff99" stroke-width="1" fill="none"/></svg>`;
+    box.appendChild(d);
+  }
+})();
+
+/* ===== slides ===== */
+const slides=[...document.querySelectorAll('.slide')];let cur=0;
+const dots=document.getElementById('dots');
+slides.forEach((s,i)=>{const d=document.createElement('span');d.title=s.dataset.title;d.onclick=()=>show(i);dots.appendChild(d);});
+function show(n){cur=Math.max(0,Math.min(slides.length-1,n));
+  slides.forEach((s,i)=>s.classList.toggle('active',i===cur));
+  [...dots.children].forEach((d,i)=>d.classList.toggle('on',i===cur));
+  document.getElementById('count').textContent=(cur+1)+' / '+slides.length;window.scrollTo(0,0);}
+function go(d){show(cur+d)}
+function fullscreen(){if(!document.fullscreenElement){document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()}else document.exitFullscreen()}
+document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;
+  if(e.key==='ArrowRight'||e.key==='PageDown')go(1);if(e.key==='ArrowLeft'||e.key==='PageUp')go(-1);if(e.key==='f'||e.key==='F')fullscreen();});
+show(0);
+
+/* ===== video ===== */
+function loadVideo(inId,boxId){inId=inId||'videoUrl';boxId=boxId||'videoBox';
+  const url=document.getElementById(inId).value.trim();
+  const m=url.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})/);const box=document.getElementById(boxId);
+  if(!m){box.textContent='Please paste a YouTube link.';return;}
+  box.innerHTML='<iframe src="https://www.youtube.com/embed/'+m[1]+'?rel=0" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>';
+  ['videoUrl','videoUrl2'].forEach(id=>{const el=document.getElementById(id);if(el&&!el.value)el.value=url;});}
+
+/* ===== helpers ===== */
+function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function floatText(el,txt,neg){const r=el.getBoundingClientRect();const f=document.createElement('div');f.className='float'+(neg?' neg':'');f.textContent=txt;
+  f.style.left=(r.left+r.width/2-20)+'px';f.style.top=(r.top-6)+'px';document.body.appendChild(f);setTimeout(()=>f.remove(),1100);}
+function btn(label,cls,fn){const b=document.createElement('button');b.textContent=label;if(cls)b.className=cls;b.onclick=fn;return b;}
+
+/* ===== match game ===== */
+const PAIRS=[
+  ['doline','<svg viewBox="0 0 120 90"><rect width="120" height="90" fill="#cdbfa6"/><rect width="120" height="16" fill="#7fb88a"/><circle cx="20" cy="12" r="8" fill="#5e9e6e"/><circle cx="100" cy="12" r="9" fill="#5e9e6e"/><path d="M8 40 Q60 30 112 40 L112 86 L8 86Z" fill="#33483f"/><polygon points="44,0 76,0 72,36 48,36" fill="#e2f0f2"/><polygon points="48,36 72,36 88,86 34,86" fill="#fffbe0" opacity=".55"/><g fill="#8cc79a"><circle cx="54" cy="74" r="9"/><circle cx="66" cy="72" r="10"/></g></svg>'],
+  ['limestone','<svg viewBox="0 0 120 90"><rect width="120" height="90" fill="#e2f0f2"/><g stroke="#a89a82" stroke-width="2"><rect x="10" y="18" width="100" height="18" rx="3" fill="#ddd3bf"/><rect x="6" y="36" width="108" height="18" rx="3" fill="#cdbfa6"/><rect x="12" y="54" width="96" height="18" rx="3" fill="#d8ccb4"/><rect x="4" y="72" width="112" height="16" rx="3" fill="#c4b59b"/></g><g fill="#a89a82"><circle cx="30" cy="27" r="2"/><circle cx="80" cy="45" r="2.5"/><circle cx="55" cy="63" r="2"/><circle cx="95" cy="80" r="2"/></g></svg>'],
+  ['stalagmite','<svg viewBox="0 0 120 90"><rect width="120" height="90" fill="#33483f"/><rect y="74" width="120" height="16" fill="#1e2b25"/><polygon points="20,76 30,38 40,76" fill="#d2c5ad"/><polygon points="48,76 62,14 76,76" fill="#e0d4bc"/><polygon points="84,76 94,46 104,76" fill="#d2c5ad"/><path d="M62 10 v-6 M58 8 l4 -5 l4 5" stroke="#e9cd7a" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>'],
+  ['stalactite','<svg viewBox="0 0 120 90"><rect width="120" height="90" fill="#33483f"/><rect width="120" height="14" fill="#a89a82"/><polygon points="18,14 28,52 38,14" fill="#d2c5ad"/><polygon points="48,14 62,74 76,14" fill="#e0d4bc"/><polygon points="84,14 94,44 104,14" fill="#d2c5ad"/><circle cx="62" cy="82" r="3" fill="#8fb9d6"/></svg>'],
+  ['underground river','<svg viewBox="0 0 120 90"><rect width="120" height="90" fill="#cdbfa6"/><rect width="120" height="14" fill="#7fb88a"/><path d="M0 42 Q60 30 120 42 L120 84 Q60 92 0 84Z" fill="#33483f"/><path d="M0 64 Q20 56 40 64 T80 64 T120 62 L120 82 Q60 90 0 82Z" fill="#8fb9d6"/><path d="M14 72 q8 -4 16 0 M60 74 q8 -4 16 0 M96 72 q8 -4 16 0" stroke="#e2f0f2" stroke-width="2" fill="none"/></svg>'],
+  ['blind fish','<svg viewBox="0 0 120 90"><rect width="120" height="90" fill="#26362f"/><ellipse cx="60" cy="60" rx="50" ry="16" fill="#a9cfe3" opacity=".55"/><ellipse cx="58" cy="44" rx="26" ry="13" fill="#f4f4f4"/><polygon points="32,44 16,32 16,56" fill="#f4f4f4"/><path d="M70 40 l6 6 M76 40 l-6 6" stroke="#c0675a" stroke-width="2.5" stroke-linecap="round"/><path d="M84 46 q4 2 0 4" stroke="#bbb" stroke-width="1.5" fill="none"/></svg>'],
+  ['jungle','<svg viewBox="0 0 120 90"><rect width="120" height="90" fill="#e2f0f2"/><rect y="70" width="120" height="20" fill="#7fb88a"/><g fill="#6b4a2e"><rect x="18" y="44" width="5" height="30"/><rect x="58" y="36" width="6" height="38"/><rect x="96" y="46" width="5" height="28"/></g><g fill="#5e9e6e"><circle cx="20" cy="38" r="16"/><circle cx="60" cy="28" r="20"/><circle cx="98" cy="40" r="16"/></g><g fill="#8cc79a"><circle cx="38" cy="48" r="13"/><circle cx="80" cy="50" r="13"/><circle cx="12" cy="62" r="9"/><circle cx="110" cy="62" r="9"/></g><path d="M44 30 q2 20 -2 34 M76 26 q4 18 0 30" stroke="#3f7a5c" stroke-width="2" fill="none"/></svg>'],
+  ['vast','<svg viewBox="0 0 120 90"><rect width="120" height="90" fill="#cdbfa6"/><path d="M6 88 L6 40 Q60 -6 114 40 L114 88Z" fill="#33483f"/><g stroke="#e9cd7a" stroke-width="2" stroke-linecap="round"><line x1="58" y1="76" x2="58" y2="82"/><line x1="58" y1="82" x2="56" y2="86"/><line x1="58" y1="82" x2="60" y2="86"/></g><circle cx="58" cy="74" r="2" fill="#e9cd7a"/><path d="M16 60 H104 M16 60 l6 -4 M16 60 l6 4 M104 60 l-6 -4 M104 60 l-6 4" stroke="#fffbe0" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M96 20 V80" stroke="#fffbe0" stroke-width="2" stroke-dasharray="3 3"/></svg>']
+];
+const FCVN={'doline':['/dəˈliːn/','hố sụt (lỗ thủng lớn trên trần hang)'],'limestone':['/ˈlaɪmstəʊn/','đá vôi'],
+  'stalagmite':['/ˈstæləɡmaɪt/','măng đá (mọc từ dưới lên)'],'stalactite':['/ˈstæləktaɪt/','nhũ đá (rủ từ trần xuống)'],
+  'underground river':['/ˌʌndəɡraʊnd ˈrɪvə/','sông ngầm'],'blind fish':['/blaɪnd fɪʃ/','cá mù'],
+  'jungle':['/ˈdʒʌŋɡl/','rừng rậm nhiệt đới'],'vast':['/vɑːst/','rộng lớn, mênh mông']};
+/* ===== vocab scene ===== */
+const VOCAB=[
+  {w:'jungle',ipa:'/ˈdʒʌŋɡl/',pos:'noun',vn:'rừng rậm nhiệt đới',ex:'The team walked through the jungle for two days.',x:690,y:72,lx:-35,ly:-22},
+  {w:'limestone',ipa:'/ˈlaɪmstəʊn/',pos:'noun',vn:'đá vôi',ex:'The cave is inside huge limestone mountains.',x:50,y:300,lx:-20,ly:40},
+  {w:'doline',ipa:'/dəˈliːn/',pos:'noun',vn:'hố sụt (lỗ thủng lớn trên trần hang)',ex:'Sunlight pours in through a doline.',x:255,y:130,lx:30,ly:6},
+  {w:'sunlight',ipa:'/ˈsʌnlaɪt/',pos:'noun',vn:'ánh nắng',ex:'Sunlight helps plants grow inside the cave.',x:330,y:290,lx:28,ly:6},
+  {w:'cave roof',ipa:'/keɪv ruːf/',pos:'noun',vn:'trần hang',ex:'Part of the cave roof fell in long ago.',x:560,y:152,lx:28,ly:6},
+  {w:'cavern',ipa:'/ˈkævən/',pos:'noun',vn:'khoang hang lớn',ex:'The main cavern is big enough for a plane.',x:600,y:320,lx:28,ly:6},
+  {w:'plants',ipa:'/plɑːnts/',pos:'noun',vn:'cây cối, thực vật',ex:'Plants grow only where light comes in.',x:200,y:420,lx:-95,ly:6},
+  {w:'stalactite',ipa:'/ˈstæləktaɪt/',pos:'noun',vn:'nhũ đá (rủ từ trần xuống)',ex:'Stalactites hang down from the cave roof.',x:754,y:200,lx:26,ly:6},
+  {w:'stalagmite',ipa:'/ˈstæləɡmaɪt/',pos:'noun',vn:'măng đá (mọc từ dưới lên)',ex:'Some stalagmites are taller than a house.',x:726,y:430,lx:30,ly:-30},
+  {w:'underground river',ipa:'/ˌʌndəɡraʊnd ˈrɪvə/',pos:'noun',vn:'sông ngầm',ex:'An underground river flows through the cave.',x:560,y:522,lx:28,ly:6},
+  {w:'pool',ipa:'/puːl/',pos:'noun',vn:'vũng nước, hồ nhỏ',ex:'Tiny fish live in shallow pools.',x:905,y:432,lx:-60,ly:-22},
+  {w:'blind fish',ipa:'/blaɪnd fɪʃ/',pos:'noun',vn:'cá mù',ex:'The blind fish have no eyes because there is no light.',x:860,y:490,lx:-50,ly:34},
+  {w:'explorer',ipa:'/ɪkˈsplɔːrə/',pos:'noun',vn:'nhà thám hiểm',ex:'The explorer uses a headlamp to see.',x:470,y:395,lx:-110,ly:-10},
+  {w:'mist',ipa:'/mɪst/',pos:'noun',vn:'sương mù',ex:'Mist forms clouds inside the cave.',x:430,y:228,lx:-28,ly:-22}
+];
+const ADJ=[
+  {w:'vast',ipa:'/vɑːst/',pos:'adjective',vn:'rộng lớn, mênh mông',ex:'The cave is so vast that it has its own clouds.'},
+  {w:'breathtaking',ipa:'/ˈbreθteɪkɪŋ/',pos:'adjective',vn:'đẹp ngoạn mục',ex:'The view from the doline is breathtaking.'},
+  {w:'remote',ipa:'/rɪˈməʊt/',pos:'adjective',vn:'hẻo lánh, xa xôi',ex:'Sơn Đoòng is remote and hard to reach.'},
+  {w:'extreme',ipa:'/ɪkˈstriːm/',pos:'adjective',vn:'khắc nghiệt',ex:'Animals in extreme places need special skills.'},
+  {w:'survive',ipa:'/səˈvaɪv/',pos:'verb',vn:'sống sót',ex:'Few plants can survive in total darkness.'},
+  {w:'nutrients',ipa:'/ˈnjuːtriənts/',pos:'noun',vn:'chất dinh dưỡng',ex:'Rain washes nutrients down into the cave.'},
+  {w:'discover',ipa:'/dɪˈskʌvə/',pos:'verb',vn:'phát hiện',ex:'A local man discovered the cave in 1990.'}
+];
+const NS='http://www.w3.org/2000/svg';
+const hsG=document.getElementById('hotspots');
+VOCAB.forEach((v,i)=>{
+  const g=document.createElementNS(NS,'g');g.setAttribute('class','hs');g.dataset.i=i;
+  g.innerHTML=`<circle class="ring" cx="${v.x}" cy="${v.y}" r="16" fill="none" stroke="#fffbe0" stroke-width="3" style="animation-delay:${i*0.23}s"/>
+    <circle class="dot" cx="${v.x}" cy="${v.y}" r="17" fill="#ffffff" stroke="#24473a" stroke-width="2.5"/>
+    <text x="${v.x}" y="${v.y+6}" text-anchor="middle" font-size="16" font-weight="600" fill="#24473a" pointer-events="none">${i+1}</text>
+    <text class="tag" x="${v.x+v.lx}" y="${v.y+v.ly}" font-size="19" font-weight="600" fill="#24473a" paint-order="stroke" stroke="#fff" stroke-width="5" pointer-events="none">${v.w}</text>`;
+  g.onclick=()=>pickWord(v,i,g);hsG.appendChild(g);});
+const adjBox=document.getElementById('adjList');
+ADJ.forEach(a=>adjBox.appendChild(btn(a.w,'',()=>pickWord(a,null,null))));
+let panelBase=document.getElementById('vPanel').innerHTML;
+function pickWord(v,i,g){
+  document.querySelectorAll('.hs').forEach(h=>h.classList.remove('active'));
+  if(g){g.classList.add('active','seen');g.querySelector('.tag').classList.add('show');}
+  const P=document.getElementById('vPanel');P.classList.remove('change');void P.offsetWidth;P.classList.add('change');
+  P.innerHTML=`${i!==null?'<div class="num">'+(i+1)+'</div>':''}<div class="word">${v.w}</div><div class="ipa">${v.ipa}</div><span class="pos">${v.pos}</span>
+    <p class="ex">“${v.ex}”</p>
+    <div class="row" style="margin:0 0 12px"><button class="primary" id="vnBtn">Nghĩa tiếng Việt</button><button onclick="speak('${v.w}')">🔊 Listen</button></div>
+    <div class="vn" id="vnTxt">${v.vn}</div>
+    <div class="row"><button class="soft" onclick="allTags(true)">Show all labels</button><button onclick="allTags(false)">Hide labels</button></div>
+    <h3 style="margin-top:20px">Describing words</h3><div class="adj" id="adjList2"></div>`;
+  document.getElementById('vnBtn').onclick=()=>document.getElementById('vnTxt').classList.toggle('show');
+  const a2=document.getElementById('adjList2');ADJ.forEach(a=>a2.appendChild(btn(a.w,'',()=>pickWord(a,null,null))));
+}
+function allTags(on){document.querySelectorAll('.hs .tag').forEach(t=>t.classList.toggle('show',on));}
+function speak(w){try{const u=new SpeechSynthesisUtterance(w);u.lang='en-GB';u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
+
+/* ===== ex3 ===== */
+document.querySelectorAll('#titleOpts .opt').forEach(b=>b.onclick=()=>{b.classList.remove('no');void b.offsetWidth;b.classList.add(b.dataset.ok==='1'?'right':'no')});
+
+/* ===== ex4 interactive ===== */
+const TF=[
+  ['Sơn Đoòng is described as one of the largest caves on Earth.',true,'Yes – it is one of the largest caves on our planet.'],
+  ['The whole cave is completely dark.',false,'No – in some places light comes in through holes in the roof.'],
+  ['Plants grow in places where light comes in through the roof.',true,'Yes – plants can only survive where sunlight reaches them.'],
+  ['The fish in the cave have very good eyesight.',false,'No – the fish are blind. There is no light, so eyes are not useful.'],
+  ['The fish live in a large lake in the middle of the cave.',false,'No – they live in tiny pools of water.'],
+  ['Food for the fish comes from the jungle above the cave.',true,'Yes – nutrients are washed down from the jungle above.']
+];
+let tfRight=0,tfDone=0;
+const tfList=document.getElementById('tfList');
+TF.forEach((t,i)=>{const d=document.createElement('div');d.className='tfc';
+  d.innerHTML=`<span class="n">${i+1}</span><p>${t[0]}</p><div class="btns"><button data-v="1">True</button><button data-v="0">False</button></div><div class="fb"></div>`;
+  d.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+    if(d.dataset.answered)return;d.dataset.answered=1;
+    const ok=(b.dataset.v==='1')===t[1];d.classList.add(ok?'correct':'incorrect');
+    b.style.background=ok?'#a9d3a4':'#e9a597';b.style.borderColor='transparent';
+    d.querySelector('.fb').innerHTML=(ok?'✓ ':'✗ ')+t[2];if(ok){tfRight++;floatText(b,'✓')}else floatText(b,'✗',true);tfDone++;
+    document.getElementById('tfScore').textContent=tfRight+' / '+TF.length;
+  });
+  d.addEventListener('dblclick',()=>{delete d.dataset.answered;d.classList.remove('correct','incorrect');d.querySelectorAll('button').forEach(b=>{b.style.background='';b.style.borderColor=''});});
+  tfList.appendChild(d);});
+
+/* ===== ex5 ===== */
+const gaps=[...document.querySelectorAll('.gap-text input')];
+function checkGaps(){let n=0;gaps.forEach(g=>{const ok=g.dataset.a.split('|').includes(g.value.trim().toLowerCase());g.classList.toggle('ok',ok);g.classList.toggle('bad',!ok);if(ok)n++;});
+  document.getElementById('gapScore').textContent=n+' / '+gaps.length+' correct';}
+function showGaps(){gaps.forEach(g=>{g.value=g.dataset.a.split('|')[0];g.classList.add('ok');g.classList.remove('bad');});}
+
+/* ===== mountain game ===== */
+const TEAMS=[{name:'Team Coral',color:'#e9a597'},{name:'Team Sky',color:'#8fb9d6'},{name:'Team Sun',color:'#e9cd7a'}];
+const STEPS={easy:1,medium:2,hard:3};
+const BANK={
+  easy:[['A large hole where the roof of a cave has fallen in.','doline'],['Unable to see.','blind'],['A thick tropical forest.','jungle'],['A small area of water.','pool'],
+    ['The type of rock Sơn Đoòng is made of.','limestone'],['To find something for the first time.','discover'],['A river that flows under the ground.','underground river'],['Far away from towns and people.','remote']],
+  medium:[['The cave is very, very big. → The cave is ______.','vast / immense'],['The view is extremely beautiful. → It’s ______.','breathtaking'],['Plants can only ______ where sunlight comes in.','survive / grow'],
+    ['The fish get food from ______ that rain washes down.','nutrients'],['A rock that grows up from the cave floor is a ______.','stalagmite'],['Life in the deep cave is very hard. It’s an ______ place.','extreme'],
+    ['Name 3 things you can see inside Sơn Đoòng.','Any 3 correct words'],['What is the opposite of “survive”?','die']],
+  hard:[['Spell “breathtaking” out loud.','B-R-E-A-T-H-T-A-K-I-N-G'],['Say “stalagmite” with the correct stress.','STA-lag-mite /ˈstæləɡmaɪt/'],['Make one sentence using both “vast” and “remote”.','Teacher checks'],
+    ['Explain why the fish in Sơn Đoòng are blind (1–2 sentences).','There is no light, so they do not need eyes.'],['Explain the difference between “survive” and “thrive”.','survive = stay alive · thrive = grow strongly'],
+    ['Describe Sơn Đoòng in one sentence using 3 words from the list.','Teacher checks']]
+};
+let decks,pos,turn,timerId,finished;
+function buildDecks(){decks={easy:BANK.easy.map(x=>({q:x[0],a:x[1]})),
+  medium:[...BANK.medium.map(x=>({q:x[0],a:x[1]})),{sp:'rockfall'},{sp:'rope'}],hard:[...BANK.hard.map(x=>({q:x[0],a:x[1]})),{sp:'rockfall'},{sp:'rope'}]};}
+function idleCard(){const c=document.getElementById('qcard');c.innerHTML='<div class="lvl">Draw a card</div><div class="q" style="color:var(--muted)">The team in the frame chooses Easy, Medium or Hard.</div>';}
+function resetGame(){buildDecks();pos=[0,0,0];turn=0;finished=false;clearInterval(timerId);document.getElementById('winner').textContent='';
+  idleCard();document.getElementById('qactions').innerHTML='';renderTeams();drawMountain();updateCounts();}
+function updateCounts(){['easy','medium','hard'].forEach(k=>document.getElementById('n'+k[0].toUpperCase()+k.slice(1)).textContent=decks[k].length+' cards');}
+function renderTeams(){const T=document.getElementById('teams');T.innerHTML='';
+  TEAMS.forEach((t,i)=>{const d=document.createElement('div');d.className='team'+(i===turn?' turn':'');d.style.background=t.color;
+    d.innerHTML='<input value="'+t.name+'" aria-label="team name"><small>Step '+pos[i]+' / 10</small>';d.querySelector('input').oninput=e=>{TEAMS[i].name=e.target.value;};T.appendChild(d);});}
+const ZONES=[[0,'Base Camp'],[1,'Jungle'],[4,'Limestone Cliffs'],[7,'Doline'],[10,'Summit']];
+function pt(k){return [70+k*23,400-k*34]}
+function drawMountain(){const s=document.getElementById('mountain');
+  let h='<defs><linearGradient id="msky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2f0f2"/><stop offset="1" stop-color="#f2f7f0"/></linearGradient></defs><rect width="600" height="440" fill="url(#msky)"/>'+
+    '<g class="mist" fill="#fff" opacity=".8"><ellipse cx="120" cy="80" rx="60" ry="14"/><ellipse cx="470" cy="120" rx="70" ry="15"/></g>'+
+    '<polygon points="380,440 500,200 600,440" fill="#c7e3bd"/><polygon points="10,440 300,30 590,440" fill="#b9ad96"/><polygon points="300,30 252,100 280,94 300,118 326,92 350,100" fill="#fff"/>'+
+    '<polygon points="10,440 130,295 210,330 130,440" fill="#a9d3a4"/>';
+  let path='M';for(let k=0;k<=10;k++){const p=pt(k);path+=p[0]+' '+p[1]+(k<10?' L':'');}
+  h+='<path d="'+path+'" stroke="#fff" stroke-width="4" stroke-dasharray="8 8" fill="none"/>';
+  for(let k=0;k<=10;k++){const p=pt(k);h+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="15" fill="'+(k===10?'#e9cd7a':'#fff')+'" stroke="#24473a" stroke-width="2"/><text x="'+p[0]+'" y="'+(p[1]+5)+'" text-anchor="middle" font-size="13" font-weight="600" fill="#24473a" font-family="Lexend,Arial">'+k+'</text>';}
+  ZONES.forEach(z=>{const p=pt(z[0]);h+='<text x="'+(p[0]+26)+'" y="'+(p[1]+(z[0]===10?-6:6))+'" font-size="14" font-weight="500" fill="#24473a" font-family="Lexend,Arial">'+z[1]+'</text>';});
+  TEAMS.forEach((t,i)=>{h+='<g class="token" id="tok'+i+'"><circle r="11" fill="'+t.color+'" stroke="#fff" stroke-width="3"/></g>';});
+  s.innerHTML=h;placeTokens();}
+function placeTokens(){pos.forEach((v,i)=>{const p=pt(v);const dx=[-16,0,16][i];const t=document.getElementById('tok'+i);if(t)t.setAttribute('transform','translate('+(p[0]+dx)+','+(p[1]-24)+')');t.style.transform='translate('+(p[0]+dx)+'px,'+(p[1]-24)+'px)';});}
+function move(i,n){if(finished)return;pos[i]=Math.max(0,Math.min(10,pos[i]+n));placeTokens();renderTeams();
+  if(pos[i]===10){finished=true;document.getElementById('winner').textContent=TEAMS[i].name+' reached the summit! 🏔';clearInterval(timerId);}}
+function nextTurn(){turn=(turn+1)%3;renderTeams();}
+function adjust(n){move(turn,n);}
+function draw(level){if(finished)return;clearInterval(timerId);
+  const d=decks[level];const card=document.getElementById('qcard'),act=document.getElementById('qactions');
+  card.classList.remove('flip');void card.offsetWidth;card.classList.add('flip');
+  if(!d.length){card.innerHTML='<div class="lvl">'+level+'</div><div class="q">No cards left.</div>';act.innerHTML='';return;}
+  const c=d.splice(Math.floor(Math.random()*d.length),1)[0];updateCounts();const team=turn;
+  if(c.sp){const rf=c.sp==='rockfall';
+    card.innerHTML='<div class="lvl">'+level+' · special card</div><div class="special" style="color:'+(rf?'#c0675a':'var(--forest)')+'">'+(rf?'Rockfall!':'Rope!')+'</div><div class="q">'+TEAMS[team].name+(rf?' slides down 1 step.':' climbs 1 free step.')+'</div>';
+    move(team,rf?-1:1);act.innerHTML='';act.appendChild(btn('Next team →','primary',()=>{nextTurn();act.innerHTML='';idleCard();}));return;}
+  card.innerHTML='<span class="timer" id="timer">15</span><div class="lvl">'+level+' · '+STEPS[level]+' step'+(STEPS[level]>1?'s':'')+' · '+TEAMS[team].name+'</div><div class="q">'+c.q+'</div><div class="a" id="ans">'+c.a+'</div>';
+  let t=15;timerId=setInterval(()=>{t--;const el=document.getElementById('timer');if(!el){clearInterval(timerId);return;}el.textContent=t;if(t<=0){clearInterval(timerId);el.textContent='Time!';el.classList.add('out');}},1000);
+  const showA=()=>document.getElementById('ans').style.display='block';
+  act.innerHTML='';
+  act.appendChild(btn('Show answer','',showA));
+  act.appendChild(btn('✓ Correct +'+STEPS[level],'primary',()=>{clearInterval(timerId);showA();move(team,STEPS[level]);act.innerHTML='';nextTurn();}));
+  act.appendChild(btn('✗ Wrong → steal','',()=>{clearInterval(timerId);act.innerHTML='';
+    TEAMS.forEach((tm,i)=>{if(i!==team){const b=btn(tm.name+' +1','',()=>{showA();move(i,1);act.innerHTML='';nextTurn();});b.style.background=tm.color;b.style.borderColor=tm.color;act.appendChild(b);}});
+    act.appendChild(btn('No steal','',()=>{showA();act.innerHTML='';nextTurn();}));}));}
+resetGame();
+
+/* ===== pictures ===== */
+function toggleHide(id){document.getElementById(id).classList.toggle('hidden');}
+function toggleLabels(id){document.getElementById(id).classList.toggle('labels');}
+</script>
+</body>
+</html>
